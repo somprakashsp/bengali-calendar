@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d28d9">
+<title>Bengali Calendar | বাংলা ক্যালেন্ডার</title>
+<style>
+:root{--purple:#6d28d9;--pink:#ec4899;--ink:#29213d;--muted:#776d87;--paper:#fff;--bg:#f5f1ff;--line:#eee8fa}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f6eaff,#fff0f5 55%,#e9f7ff);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);min-height:100vh}
+header{padding:28px 16px 54px;text-align:center;color:#fff;background:linear-gradient(115deg,#5b21b6,#9333ea 55%,#ec4899);border-radius:0 0 34px 34px;box-shadow:0 12px 35px #7c3aed35}
+header h1{margin:0;font-size:clamp(25px,5vw,38px);letter-spacing:.2px}header p{margin:7px 0 0;opacity:.9}
+.wrap{width:min(1050px,calc(100% - 28px));margin:-30px auto 35px;position:relative}
+.panel{background:#ffffffed;border:1px solid #ffffff;border-radius:24px;box-shadow:0 15px 45px #4c1d9518;padding:20px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.nav,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 13px;cursor:pointer}
+button:hover{border-color:#c4b5fd;background:#faf7ff}button.primary{background:var(--purple);color:#fff;border-color:var(--purple)}
+select{max-width:100%}.month-title{text-align:center;flex:1;min-width:180px}.month-title h2{font-size:23px;margin:0;color:#4c1d95}.month-title p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.weekdays div{text-align:center;padding:11px 3px;background:#f1eaff;color:#6d28d9;font-weight:700;border-radius:10px;font-size:13px}
+.weekdays div:first-child{color:#db2777}.day{min-height:105px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px;position:relative;overflow:hidden}
+.day.empty{background:#faf9fc;border-style:dashed;min-height:70px}.day.today{border:2px solid #ec4899;background:#fff6fb}.day .en{font-weight:750;font-size:19px}.day .bn{font-size:15px;color:#6d28d9;margin-top:4px}.day .event{font-size:11px;color:#be185d;margin-top:7px;line-height:1.3}.day .tag{position:absolute;right:7px;top:7px;font-size:9px;background:#fce7f3;color:#be185d;border-radius:20px;padding:3px 6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:15px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#ec4899}.note{margin:16px 2px 0;color:#766d84;font-size:12px;line-height:1.5}.footer{text-align:center;color:#82768f;font-size:12px;padding:0 10px 25px}
+@media(max-width:650px){.panel{padding:12px;border-radius:18px}.toolbar{justify-content:center}.month-title{order:-1;flex-basis:100%}.weekdays,.days{gap:4px}.weekdays div{font-size:11px;padding:9px 1px}.day{min-height:76px;padding:6px;border-radius:9px}.day .en{font-size:16px}.day .bn{font-size:12px}.day .event{font-size:9px;margin-top:4px}.day .tag{font-size:8px;right:4px;top:4px}.nav button,.actions button,.actions select{padding:8px 9px;font-size:13px}}
+@media print{body{background:#fff}.wrap{margin:0;width:100%}header{background:#fff;color:#222;box-shadow:none;padding:10px}.panel{box-shadow:none;border:0}.toolbar button,.toolbar select,.footer{display:none}.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>বাংলা ক্যালেন্ডার · Bengali Calendar</h1><p>English dates • বাংলা তারিখ • A colourful calendar</p></header>
+<main class="wrap"><section class="panel">
+<div class="toolbar">
+ <div class="nav"><button id="prev" aria-label="Previous month">←</button><button id="today">Today</button><button id="next" aria-label="Next month">→</button></div>
+ <div class="month-title"><h2 id="monthName"></h2><p id="banglaMonth"></p></div>
+ <div class="actions"><select id="monthSelect" aria-label="Select month"></select><select id="yearSelect" aria-label="Select year"></select><button class="primary" id="print">Print</button></div>
+</div>
+<div class="weekdays"><div>Sun<br>রবি</div><div>Mon<br>সোম</div><div>Tue<br>মঙ্গল</div><div>Wed<br>বুধ</div><div>Thu<br>বৃহঃ</div><div>Fri<br>শুক্র</div><div>Sat<br>শনি</div></div>
+<div class="days" id="calendar" aria-live="polite"></div>
+<div class="legend"><span><i class="dot"></i>Today / আজ</span><span>English date · Bengali date</span></div>
+<p class="note">Note: Bengali dates and festival labels in this starter version are approximate demo values, not an official Panchang. For accurate Kolkata dates, tithi, nakshatra and festivals, connect a verified Drik / Bisuddha Siddhanta calendar API.</p>
+</section></main>
+<div class="footer">Made with ♥ for Bengali calendar lovers</div>
+<script>
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const bnMonths=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+const bnDigits=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[+d]);
+const festivals={'1-1':'New Year','1-26':'Republic Day','5-1':'May Day','8-15':'Independence Day','10-2':'Gandhi Jayanti','12-25':'Christmas'};
+let shown=new Date();shown=new Date(shown.getFullYear(),shown.getMonth(),1);
+const monthSelect=document.getElementById('monthSelect'),yearSelect=document.getElementById('yearSelect');
+months.forEach((m,i)=>monthSelect.add(new Option(m,i)));
+for(let y=1900;y<=2100;y++)yearSelect.add(new Option(y,y));
+function bengaliDate(d){
+ // Approximate civil-calendar mapping for this visual starter; not an astronomical Panchang.
+ const starts=[14,14,15,15,16,16,16,16,15,15,14,14];
+ let gy=d.getFullYear(),gm=d.getMonth(),gd=d.getDate();
+ let idx=(gm+8)%12; // April -> month 0
+ let start=starts[gm];
+ let by=gy-593;
+ if(gm<3)by=gy-594;
+ let bd=gd-start+1;
+ if(bd<1){idx=(idx+11)%12;bd+=30; if(idx===11)by--;}
+ if(bd>31){bd-=31;idx=(idx+1)%12;if(idx===0)by++;}
+ return {month:bnMonths[idx],date:bd,year:by};
+}
+function render(){
+ const y=shown.getFullYear(),m=shown.getMonth(),first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();
+ document.getElementById('monthName').textContent=months[m]+' '+y;
+ const firstBn=bengaliDate(new Date(y,m,1));
+ document.getElementById('banglaMonth').textContent=firstBn.month+' '+bnDigits(firstBn.year)+' বঙ্গাব্দ (আনুমানিক)';
+ monthSelect.value=m;yearSelect.value=y;
+ const grid=document.getElementById('calendar');grid.innerHTML='';
+ for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';grid.append(e);}
+ const now=new Date();
+ for(let n=1;n<=count;n++){
+  const d=new Date(y,m,n),b=bengaliDate(d),e=document.createElement('div');
+  e.className='day'+(d.toDateString()===now.toDateString()?' today':'');
+  const key=(m+1)+'-'+n,festival=festivals[key];
+  e.innerHTML='<div class="en">'+n+'</div><div class="bn">'+bnDigits(b.date)+' '+b.month+'</div>'+(festival?'<div class="event">✦ '+festival+'</div>':'')+(d.toDateString()===now.toDateString()?'<span class="tag">TODAY</span>':'');
+  grid.append(e);
+ }
+}
+function shift(n){shown=new Date(shown.getFullYear(),shown.getMonth()+n,1);render();}
+document.getElementById('prev').onclick=()=>shift(-1);
+document.getElementById('next').onclick=()=>shift(1);
+document.getElementById('today').onclick=()=>{const d=new Date();shown=new Date(d.getFullYear(),d.getMonth(),1);render();};
+monthSelect.onchange=()=>{shown=new Date(+yearSelect.value,+monthSelect.value,1);render();};
+yearSelect.onchange=()=>{shown=new Date(+yearSelect.value,+monthSelect.value,1);render();};
+document.getElementById('print').onclick=()=>window.print();
+render();
+</script>
+</body></html>
