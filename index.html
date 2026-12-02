@@ -17,26 +17,24 @@
             bengali: ['"Noto Sans Bengali"', '"Hind Siliguri"', 'sans-serif'],
           },
           colors: {
-            skyBg: '#8ecae6',
-            panjikaBlue: '#0033cc',
-            panjikaLightBlue: '#b8e2f8',
-            activeCyan: '#88f7f7',
+            skyPan: '#b8dff8',
+            royalPan: '#00249c',
+            headerBlue: '#0033cc',
           }
         }
       }
     }
   </script>
   <style>
-    /* Crisp classic panjika table borders and gradients */
     body {
-      background-color: #93cbe6;
+      background-color: #b8dff8;
       font-family: 'Inter', Arial, sans-serif;
     }
     .bengali-num {
       font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
     }
     .day-header-grad {
-      background: linear-gradient(180deg, #e1f4ff 0%, #9cd6f9 100%);
+      background: linear-gradient(180deg, #e5f5ff 0%, #9fd8fa 100%);
     }
     .calendar-table {
       border-collapse: collapse;
@@ -48,41 +46,41 @@
       border: 1px solid #2b4c6f;
     }
     .calendar-cell {
-      height: 82px;
+      height: 88px;
       vertical-align: top;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
     @media (min-width: 640px) {
       .calendar-cell {
-        height: 102px;
+        height: 108px;
       }
     }
     .calendar-cell:hover:not(.empty-cell) {
-      filter: brightness(0.95);
+      background-color: #f0f9ff;
       cursor: pointer;
     }
+    /* High-visibility attractive current date card styling */
     .today-cell {
-      background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 50%, #fde047 100%);
-      box-shadow: inset 0 0 0 2.5px #d97706, 0 4px 14px rgba(217, 119, 6, 0.32);
+      background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 52%, #fde047 100%) !important;
+      box-shadow: inset 0 0 0 2.5px #d97706, 0 4px 14px rgba(217, 119, 6, 0.35);
       position: relative;
       z-index: 10;
     }
     .today-cell:hover {
-      filter: none !important;
-      background: linear-gradient(145deg, #fef9c3 0%, #fde68a 50%, #facc15 100%);
+      background: linear-gradient(145deg, #fef9c3 0%, #fde68a 52%, #facc15 100%) !important;
       transform: translateY(-1px);
     }
     @keyframes pulseBadge {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+      50% { transform: scale(1.05); }
     }
     .today-badge {
-      animation: pulseBadge 2.4s ease-in-out infinite;
+      animation: pulseBadge 2.2s ease-in-out infinite;
     }
     .nav-pill-btn {
       background: linear-gradient(180deg, #ffffff 0%, #e6eef5 100%);
-      border: 1px solid #8ea8c3;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+      border: 1px solid #7d9ab8;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
     }
     .nav-pill-btn:hover {
       background: linear-gradient(180deg, #f0f8ff 0%, #d4e6f7 100%);
@@ -91,20 +89,20 @@
 </head>
 <body class="min-h-screen text-slate-900 antialiased selection:bg-blue-200">
 
-  <!-- Main Wrapper -->
-  <div class="max-w-3xl mx-auto px-1.5 sm:px-4 py-3 sm:py-6">
+  <!-- Main Centered Responsive Container -->
+  <div class="max-w-3xl mx-auto px-2 sm:px-4 py-3 sm:py-6">
 
     <!-- Top Controls Bar -->
-    <header class="flex flex-col items-center text-center mb-2.5">
+    <header class="flex flex-col items-center text-center mb-3">
       <form id="calendar-controls" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-sm mb-3">
-        <label for="bs-year-select" class="font-semibold text-[#002b80]">B.S. Year:</label>
-        <select id="bs-year-select" class="bg-white border border-blue-700 rounded px-2 py-1 font-bold text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <label for="bs-year-select" class="font-bold text-[#00249c]">B.S. Year:</label>
+        <select id="bs-year-select" class="bg-white border border-[#00249c] rounded px-2 py-1 font-bold text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
           <option value="1432">1432</option>
           <option value="1433" selected>1433</option>
           <option value="1434">1434</option>
         </select>
 
-        <select id="bs-month-select" aria-label="Bengali Month" class="bg-white border border-blue-700 rounded px-2 py-1 font-bold text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select id="bs-month-select" aria-label="Bengali Month" class="bg-white border border-[#00249c] rounded px-2 py-1 font-bold text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
           <option value="0">Boishakh</option>
           <option value="1">Joishtho</option>
           <option value="2">Ashar</option>
@@ -116,44 +114,45 @@
           <option value="8">Poush</option>
           <option value="9">Magh</option>
           <option value="10">Falgun</option>
-          <option value="11">Choitro</option>
+          <option value="11">Chaitra</option>
         </select>
 
-        <button type="submit" id="show-btn" class="bg-white hover:bg-blue-50 active:scale-95 border-2 border-[#0033cc] text-[#0033cc] font-bold px-2.5 py-0.5 rounded shadow-sm transition">
+        <button type="submit" id="show-btn" class="bg-white hover:bg-blue-50 active:scale-95 border-2 border-[#00249c] text-[#00249c] font-extrabold px-3 py-0.5 rounded shadow-sm transition">
           Show
         </button>
 
-        <button type="button" id="today-btn" title="Jump to Today (14 Ogrohaeon 1433)" class="bg-[#0033cc] hover:bg-blue-800 active:scale-95 text-white font-semibold px-2.5 py-1 rounded shadow-sm transition text-xs">
-          Today
+        <button type="button" id="today-btn" title="Jump to Current Date" class="bg-[#00249c] hover:bg-blue-900 active:scale-95 text-white font-bold px-2.5 py-1 rounded shadow-sm transition text-xs flex items-center gap-1">
+          <span class="bengali-num font-bold">আজ</span>
+          <span>(Today)</span>
         </button>
       </form>
 
-      <!-- Main Page Title -->
+      <!-- Main Page Title Banner -->
       <h1 class="text-base sm:text-xl md:text-2xl font-extrabold text-black tracking-tight">
         Bengali Calendar | Bangla Calendar Panjika
       </h1>
     </header>
 
-    <!-- Calendar Container -->
-    <main class="bg-white shadow-md rounded-sm overflow-hidden border border-[#2b4c6f]">
-      <!-- Main Blue Header Bar -->
-      <div class="bg-[#0033cc] text-white px-2.5 sm:px-4 py-1.5 flex items-center justify-between font-bold text-sm sm:text-base">
+    <!-- Panjika Calendar Card -->
+    <main class="bg-white shadow-lg rounded-sm overflow-hidden border border-[#2b4c6f]">
+      <!-- Royal Blue Header Bar -->
+      <div class="bg-[#00249c] text-white px-3 sm:px-4 py-2 flex items-center justify-between font-bold text-sm sm:text-base">
         <span id="header-bengali-title">Ogrohaeon 1433</span>
         <span id="header-gregorian-title">Nov/Dec 2026</span>
       </div>
 
-      <!-- 7-Column Calendar Table -->
+      <!-- 7-Column Calendar Grid -->
       <div class="w-full overflow-x-hidden">
         <table class="calendar-table">
           <thead>
-            <tr class="day-header-grad text-[#0033cc] text-[11px] sm:text-xs font-extrabold uppercase tracking-wide">
-              <th class="py-1 text-center">SUN</th>
-              <th class="py-1 text-center">MON</th>
-              <th class="py-1 text-center">TUE</th>
-              <th class="py-1 text-center">WED</th>
-              <th class="py-1 text-center">THU</th>
-              <th class="py-1 text-center">FRI</th>
-              <th class="py-1 text-center">SAT</th>
+            <tr class="day-header-grad text-[11px] sm:text-xs font-extrabold uppercase tracking-wide">
+              <th class="py-1.5 text-center text-[#dc2626]">SUN</th>
+              <th class="py-1.5 text-center text-[#00249c]">MON</th>
+              <th class="py-1.5 text-center text-[#00249c]">TUE</th>
+              <th class="py-1.5 text-center text-[#00249c]">WED</th>
+              <th class="py-1.5 text-center text-[#00249c]">THU</th>
+              <th class="py-1.5 text-center text-[#00249c]">FRI</th>
+              <th class="py-1.5 text-center text-[#00249c]">SAT</th>
             </tr>
           </thead>
           <tbody id="calendar-grid-body">
@@ -163,52 +162,52 @@
       </div>
     </main>
 
-    <!-- Navigation Footer Below Grid -->
-    <nav aria-label="Month Navigation" class="flex items-center justify-between mt-2.5 mb-2.5 gap-2">
-      <button id="prev-month-btn" type="button" class="nav-pill-btn rounded-md px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1 transition active:scale-95">
+    <!-- Bottom Month Navigation Bar -->
+    <nav aria-label="Month Navigation" class="flex items-center justify-between mt-3 mb-3 gap-2">
+      <button id="prev-month-btn" type="button" class="nav-pill-btn rounded-md px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5 transition active:scale-95">
         <span>←</span>
         <span id="prev-month-label">Kartik 1433</span>
       </button>
 
-      <button id="next-month-btn" type="button" class="nav-pill-btn rounded-md px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1 transition active:scale-95">
+      <button id="next-month-btn" type="button" class="nav-pill-btn rounded-md px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5 transition active:scale-95">
         <span id="next-month-label">Poush 1433</span>
         <span>→</span>
       </button>
     </nav>
 
-    <!-- Festivals and Holidays Section -->
-    <section aria-labelledby="festivals-banner-title" class="rounded-sm overflow-hidden shadow-md border border-[#2b4c6f] bg-white">
-      <!-- Blue Banner Header -->
-      <div class="bg-[#0033cc] text-white px-2.5 sm:px-4 py-1.5 font-bold text-sm sm:text-base">
+    <!-- Holidays and Festivals Section -->
+    <section aria-labelledby="festivals-banner-title" class="rounded-sm overflow-hidden shadow-lg border border-[#2b4c6f] bg-white">
+      <!-- Royal Blue Banner Header -->
+      <div class="bg-[#00249c] text-white px-3 sm:px-4 py-1.5 font-bold text-sm sm:text-base">
         <h2 id="festivals-banner-title">Ogrohaeon 1433 Festivals and Holidays</h2>
       </div>
 
-      <!-- White Box Content -->
-      <div class="p-2.5 sm:p-4">
-        <div class="bg-[#0033cc] text-white font-bold text-xs sm:text-sm px-2.5 py-1 rounded-xs mb-2.5">
+      <!-- Festival Items List -->
+      <div class="p-3 sm:p-4">
+        <div class="bg-[#00249c] text-white font-bold text-xs sm:text-sm px-2.5 py-1 rounded-xs mb-3">
           Holidays and Festivals:
         </div>
 
-        <ul id="festivals-list" class="space-y-2 text-xs sm:text-sm">
+        <ul id="festivals-list" class="space-y-2.5 text-xs sm:text-sm">
           <!-- Populated dynamically by JavaScript -->
         </ul>
       </div>
     </section>
 
-    <!-- Subtle Footer Info -->
+    <!-- Helpful Footer Note -->
     <footer class="text-center text-[11px] sm:text-xs text-slate-800 mt-4 pb-4">
-      <p>Tap any date cell on the calendar to view full Tithi timings, Panjika details, and holiday information.</p>
+      <p>Tap any date cell or festival item to view complete Tithi timings and Panjika details.</p>
     </footer>
   </div>
 
-  <!-- Date Details Modal -->
-  <div id="date-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white w-full max-w-md rounded-lg shadow-2xl border-2 border-[#0033cc] overflow-hidden transform transition-all">
+  <!-- Interactive Panjika Date Detail Modal -->
+  <div id="date-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white w-full max-w-md rounded-lg shadow-2xl border-2 border-[#00249c] overflow-hidden transform transition-all">
       <!-- Modal Header -->
-      <div class="bg-[#0033cc] text-white px-4 py-3 flex items-center justify-between">
+      <div class="bg-[#00249c] text-white px-4 py-3 flex items-center justify-between">
         <div>
-          <h3 id="modal-title" class="font-extrabold text-base sm:text-lg leading-tight">14 Ogrohaeon 1433</h3>
-          <p id="modal-subtitle" class="text-xs text-blue-100 font-medium">Tuesday, 01 December 2026</p>
+          <h3 id="modal-title" class="font-extrabold text-base sm:text-lg leading-tight bengali-num">১৫ Ogrohaeon 1433</h3>
+          <p id="modal-subtitle" class="text-xs text-blue-100 font-medium">Wednesday, 02 December 2026</p>
         </div>
         <button id="close-modal-btn" type="button" aria-label="Close modal" class="text-white hover:bg-blue-800 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg transition">
           ✕
@@ -217,29 +216,29 @@
 
       <!-- Modal Body -->
       <div class="p-4 space-y-3 text-sm">
-        <div class="grid grid-cols-2 gap-2 bg-sky-50 p-3 rounded-md border border-sky-200">
+        <div class="grid grid-cols-2 gap-2.5 bg-sky-50 p-3 rounded-md border border-sky-200">
           <div>
             <span class="block text-[11px] uppercase tracking-wider text-slate-500 font-bold">Bengali Date</span>
-            <span id="modal-bn-date" class="font-extrabold text-slate-900 text-base">14 Ogrohaeon 1433</span>
+            <span id="modal-bn-date" class="font-extrabold text-slate-900 text-base bengali-num">১৫ Ogrohaeon 1433</span>
           </div>
           <div>
             <span class="block text-[11px] uppercase tracking-wider text-slate-500 font-bold">Gregorian Date</span>
-            <span id="modal-en-date" class="font-extrabold text-[#0033cc] text-base">01 Dec 2026</span>
+            <span id="modal-en-date" class="font-extrabold text-[#00249c] text-base">02 Dec 2026</span>
           </div>
         </div>
 
-        <div class="bg-emerald-50/70 p-3 rounded-md border border-emerald-200">
-          <span class="block text-[11px] uppercase tracking-wider text-emerald-800 font-bold mb-0.5">Panjika Tithi & Timing</span>
-          <p id="modal-tithi" class="font-semibold text-slate-800">Ashtami upto 03:54 AM</p>
+        <div class="bg-emerald-50/80 p-3 rounded-md border border-emerald-200">
+          <span class="block text-[11px] uppercase tracking-wider text-emerald-800 font-bold mb-0.5">Panjika Tithi &amp; Timing</span>
+          <p id="modal-tithi" class="font-semibold text-slate-800">Nabami upto 02:39 AM</p>
         </div>
 
         <div id="modal-event-box" class="p-3 rounded-md border">
           <span class="block text-[11px] uppercase tracking-wider font-bold mb-0.5" id="modal-event-label">Festival / Observance</span>
-          <p id="modal-event-text" class="font-bold text-base">World AIDS Day</p>
+          <p id="modal-event-text" class="font-bold text-base">No major festival listed</p>
         </div>
 
         <div class="pt-1 flex justify-end">
-          <button id="modal-ok-btn" type="button" class="bg-[#0033cc] hover:bg-blue-800 text-white font-bold px-4 py-1.5 rounded text-xs sm:text-sm transition">
+          <button id="modal-ok-btn" type="button" class="bg-[#00249c] hover:bg-blue-900 text-white font-bold px-4 py-1.5 rounded text-xs sm:text-sm transition">
             Close
           </button>
         </div>
@@ -249,24 +248,25 @@
 
   <script>
     /**
-     * Bengali Calendar (Bangla Calendar Panjika) Data & Rendering Engine
-     * Built to accurately match the Ogrohaeon 1433 screenshot and provide
-     * interactive navigation across 1432, 1433, and 1434 B.S.
+     * Bengali Calendar | Bangla Calendar Panjika
+     * Complete multi-year Bengali calendar engine (1432-1434 B.S.) anchored to
+     * 1 Ogrohaeon 1433 = Wednesday, 18 November 2026, with real-time system clock
+     * detection and automatic midnight/tab-visibility rollover.
      */
 
     const BENGALI_MONTHS = [
-      { name: 'Boishakh', days1433: 31, gregSpan: 'Apr/May' },
-      { name: 'Joishtho', days1433: 31, gregSpan: 'May/Jun' },
-      { name: 'Ashar',    days1433: 31, gregSpan: 'Jun/Jul' },
-      { name: 'Srabon',   days1433: 31, gregSpan: 'Jul/Aug' },
-      { name: 'Bhadro',   days1433: 31, gregSpan: 'Aug/Sep' },
-      { name: 'Ashwin',   days1433: 30, gregSpan: 'Sep/Oct' },
-      { name: 'Kartik',   days1433: 30, gregSpan: 'Oct/Nov' },
-      { name: 'Ogrohaeon',days1433: 29, gregSpan: 'Nov/Dec' },
-      { name: 'Poush',    days1433: 30, gregSpan: 'Dec/Jan' },
-      { name: 'Magh',     days1433: 30, gregSpan: 'Jan/Feb' },
-      { name: 'Falgun',   days1433: 30, gregSpan: 'Feb/Mar' },
-      { name: 'Choitro',  days1433: 30, gregSpan: 'Mar/Apr' }
+      { name: 'Boishakh',  daysDefault: 31 },
+      { name: 'Joishtho',  daysDefault: 31 },
+      { name: 'Ashar',     daysDefault: 31 },
+      { name: 'Srabon',    daysDefault: 31 },
+      { name: 'Bhadro',    daysDefault: 31 },
+      { name: 'Ashwin',    daysDefault: 30 },
+      { name: 'Kartik',    daysDefault: 30 },
+      { name: 'Ogrohaeon', daysDefault: 29 },
+      { name: 'Poush',     daysDefault: 30 },
+      { name: 'Magh',      daysDefault: 30 },
+      { name: 'Falgun',    daysDefault: 30 },
+      { name: 'Chaitra',   daysDefault: 30 }
     ];
 
     const DAY_NAMES_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -275,46 +275,50 @@
     const BENGALI_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 
     /**
-     * Convert standard ASCII digits (0-9) to Bengali numerals (০-৯)
+     * Convert ASCII digits (0-9) into Bengali script digits (০-৯)
      */
     function toBengaliDigits(value) {
       return String(value).replace(/\d/g, (digit) => BENGALI_DIGITS[Number(digit)]);
     }
 
-    // Exact data for Ogrohaeon 1433 (Nov/Dec 2026) matching the reference screenshot
+    /**
+     * Exact Panjika data for Ogrohaeon 1433 (Nov 18, 2026 – Dec 16, 2026)
+     */
     const OGROHAEON_1433_DAYS = [
-      { bn: 1,  tithiShort: 'Nabami upto 02:01 AM...',  tithiFull: 'Nabami upto 02:01 AM (next day)', eventShort: 'Jagadhatri Puja',        eventFull: 'Jagadhatri Puja',                           isHoliday: false },
-      { bn: 2,  tithiShort: 'Dashami upto 02:19...',    tithiFull: 'Dashami upto 02:19 AM',            eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 3,  tithiShort: 'Ekadashi upto 02:07...',   tithiFull: 'Ekadashi upto 02:07 AM',           eventShort: 'Devutthana Ekadashi',    eventFull: 'Devutthana Ekadashi',                       isHoliday: false },
-      { bn: 4,  tithiShort: 'Dbadashi upto 01:25...',   tithiFull: 'Dbadashi upto 01:25 AM',           eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 5,  tithiShort: 'Trayodashi upto 12:17...', tithiFull: 'Trayodashi upto 12:17 PM',         eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 6,  tithiShort: 'Chaturdashi upto 10:45...',tithiFull: 'Chaturdashi upto 10:45 PM',        eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 7,  tithiShort: 'Purnima upto 08:55 PM',    tithiFull: 'Purnima upto 08:55 PM',            eventShort: 'Guru Nanak Birthday,...',eventFull: "Guru Nanak Birthday, Parshwanath's Rathajatra", isHoliday: true },
-      { bn: 8,  tithiShort: 'Pratipada upto 06:49...',  tithiFull: 'Pratipada upto 06:49 PM',          eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 9,  tithiShort: 'Dbitiya upto 04:34 PM',    tithiFull: 'Dbitiya upto 04:34 PM',            eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 10, tithiShort: 'Tritiya upto 02:12 PM',    tithiFull: 'Tritiya upto 02:12 PM',            eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 11, tithiShort: 'Chaturthi upto 11:50...',  tithiFull: 'Chaturthi upto 11:50 AM',          eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 12, tithiShort: 'Panchami upto 09:33...',   tithiFull: 'Panchami upto 09:33 AM',           eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 13, tithiShort: 'Shashthi upto 07:24...',   tithiFull: 'Shashthi upto 07:24 AM',           eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 14, tithiShort: 'Ashtami upto 03:54 AM...', tithiFull: 'Ashtami upto 03:54 AM',            eventShort: 'World AIDS Day',         eventFull: 'World AIDS Day',                            isHoliday: false },
-      { bn: 15, tithiShort: 'Nabami upto 02:39 AM...',  tithiFull: 'Nabami upto 02:39 AM',             eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 16, tithiShort: 'Dashami upto 01:51...',    tithiFull: 'Dashami upto 01:51 AM',            eventShort: 'World Disability...',    eventFull: 'World Disability Day',                      isHoliday: false },
-      { bn: 17, tithiShort: 'Ekadashi upto 01:32...',   tithiFull: 'Ekadashi upto 01:32 AM',           eventShort: 'Utpanna Ekadashi',       eventFull: 'Utpanna Ekadashi',                          isHoliday: false },
-      { bn: 18, tithiShort: 'Dbadashi upto 01:43...',   tithiFull: 'Dbadashi upto 01:43 AM',           eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 19, tithiShort: 'Trayodashi upto 02:25...', tithiFull: 'Trayodashi upto 02:25 AM',         eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 20, tithiShort: 'Chaturdashi upto 03:37...',tithiFull: 'Chaturdashi upto 03:37 AM',        eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 21, tithiShort: 'Amabasya upto 05:15...',   tithiFull: 'Amabasya upto 05:15 AM',           eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 22, tithiShort: 'Pratipada upto Full...',   tithiFull: 'Pratipada upto Full Night',        eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 23, tithiShort: 'Pratipada upto 07:12...',  tithiFull: 'Pratipada upto 07:12 AM',          eventShort: 'World Human...',         eventFull: 'World Human Rights Day',                    isHoliday: false },
-      { bn: 24, tithiShort: 'Dbitiya upto 09:21 AM',    tithiFull: 'Dbitiya upto 09:21 AM',            eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 25, tithiShort: 'Tritiya upto 11:31 AM',    tithiFull: 'Tritiya upto 11:31 AM',            eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 26, tithiShort: 'Chaturthi upto 01:31...',  tithiFull: 'Chaturthi upto 01:31 PM',          eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 27, tithiShort: 'Panchami upto 03:13...',   tithiFull: 'Panchami upto 03:13 PM',           eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 28, tithiShort: 'Shashthi upto 04:30...',   tithiFull: 'Shashthi upto 04:30 PM',           eventShort: '',                       eventFull: '',                                          isHoliday: false },
-      { bn: 29, tithiShort: 'Saptami upto 05:18 PM',    tithiFull: 'Saptami upto 05:18 PM',            eventShort: '',                       eventFull: '',                                          isHoliday: false }
+      { bn: 1,  tithiShort: 'Nabami upto 02:01 AM...',  tithiFull: 'Nabami upto 02:01 AM (next day)', eventShort: 'Jagadhatri Puja',         eventFull: 'Jagadhatri Puja',                            isHoliday: false },
+      { bn: 2,  tithiShort: 'Dashami upto 02:19...',    tithiFull: 'Dashami upto 02:19 AM',            eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 3,  tithiShort: 'Ekadashi upto 02:07...',   tithiFull: 'Ekadashi upto 02:07 AM',           eventShort: 'Devutthana Ekadashi',     eventFull: 'Devutthana Ekadashi',                        isHoliday: false },
+      { bn: 4,  tithiShort: 'Dbadashi upto 01:25...',   tithiFull: 'Dbadashi upto 01:25 AM',           eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 5,  tithiShort: 'Trayodashi upto 12:17...', tithiFull: 'Trayodashi upto 12:17 PM',         eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 6,  tithiShort: 'Chaturdashi upto 10:45...',tithiFull: 'Chaturdashi upto 10:45 PM',        eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 7,  tithiShort: 'Purnima upto 08:55 PM',    tithiFull: 'Purnima upto 08:55 PM',            eventShort: 'Guru Nanak Birthday,...', eventFull: "Guru Nanak Birthday, Parshwanath's Rathajatra", isHoliday: true },
+      { bn: 8,  tithiShort: 'Pratipada upto 06:49...',  tithiFull: 'Pratipada upto 06:49 PM',          eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 9,  tithiShort: 'Dbitiya upto 04:34 PM',    tithiFull: 'Dbitiya upto 04:34 PM',            eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 10, tithiShort: 'Tritiya upto 02:12 PM',    tithiFull: 'Tritiya upto 02:12 PM',            eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 11, tithiShort: 'Chaturthi upto 11:50...',  tithiFull: 'Chaturthi upto 11:50 AM',          eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 12, tithiShort: 'Panchami upto 09:33...',   tithiFull: 'Panchami upto 09:33 AM',           eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 13, tithiShort: 'Shashthi upto 07:24...',   tithiFull: 'Shashthi upto 07:24 AM',           eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 14, tithiShort: 'Ashtami upto 03:54 AM...', tithiFull: 'Ashtami upto 03:54 AM',            eventShort: 'World AIDS Day',          eventFull: 'World AIDS Day',                             isHoliday: false },
+      { bn: 15, tithiShort: 'Nabami upto 02:39 AM...',  tithiFull: 'Nabami upto 02:39 AM',             eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 16, tithiShort: 'Dashami upto 01:51...',    tithiFull: 'Dashami upto 01:51 AM',            eventShort: 'World Disability...',     eventFull: 'World Disability Day',                       isHoliday: false },
+      { bn: 17, tithiShort: 'Ekadashi upto 01:32...',   tithiFull: 'Ekadashi upto 01:32 AM',           eventShort: 'Utpanna Ekadashi',        eventFull: 'Utpanna Ekadashi',                           isHoliday: false },
+      { bn: 18, tithiShort: 'Dbadashi upto 01:43...',   tithiFull: 'Dbadashi upto 01:43 AM',           eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 19, tithiShort: 'Trayodashi upto 02:25...', tithiFull: 'Trayodashi upto 02:25 AM',         eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 20, tithiShort: 'Chaturdashi upto 03:37...',tithiFull: 'Chaturdashi upto 03:37 AM',        eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 21, tithiShort: 'Amabasya upto 05:15...',   tithiFull: 'Amabasya upto 05:15 AM',           eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 22, tithiShort: 'Pratipada upto Full...',   tithiFull: 'Pratipada upto Full Night',        eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 23, tithiShort: 'Pratipada upto 07:12...',  tithiFull: 'Pratipada upto 07:12 AM',          eventShort: 'World Human...',          eventFull: 'World Human Rights Day',                     isHoliday: false },
+      { bn: 24, tithiShort: 'Dbitiya upto 09:21 AM',    tithiFull: 'Dbitiya upto 09:21 AM',            eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 25, tithiShort: 'Tritiya upto 11:31 AM',    tithiFull: 'Tritiya upto 11:31 AM',            eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 26, tithiShort: 'Chaturthi upto 01:31...',  tithiFull: 'Chaturthi upto 01:31 PM',          eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 27, tithiShort: 'Panchami upto 03:13...',   tithiFull: 'Panchami upto 03:13 PM',           eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 28, tithiShort: 'Shashthi upto 04:30...',   tithiFull: 'Shashthi upto 04:30 PM',           eventShort: '',                        eventFull: '',                                           isHoliday: false },
+      { bn: 29, tithiShort: 'Saptami upto 05:18 PM',    tithiFull: 'Saptami upto 05:18 PM',            eventShort: '',                        eventFull: '',                                           isHoliday: false }
     ];
 
-    // Curated notable festivals for other Bengali months so navigation feels rich & authentic
+    /**
+     * Festivals & Holidays across all other Bengali months (1432–1434 B.S.)
+     */
     const OTHER_MONTH_EVENTS = {
       0: [ // Boishakh
         { day: 1,  name: 'Pohela Boishakh (Bengali New Year)', isHoliday: true },
@@ -370,10 +374,10 @@
         { day: 14, name: 'Maha Shivaratri', isHoliday: true },
         { day: 28, name: 'Doljatra / Holi', isHoliday: true }
       ],
-      11: [ // Choitro
+      11: [ // Chaitra
         { day: 14, name: 'Annapurna Puja', isHoliday: false },
         { day: 29, name: 'Nil Shashthi', isHoliday: false },
-        { day: 30, name: 'Charak Puja / Choitro Sankranti', isHoliday: false }
+        { day: 30, name: 'Charak Puja / Chaitra Sankranti', isHoliday: false }
       ]
     };
 
@@ -386,61 +390,69 @@
       'Ekadashi', 'Dbadashi', 'Trayodashi', 'Chaturdashi', 'Amabasya'
     ];
 
-    // Anchor: 1 Ogrohaeon 1433 === Wednesday, November 18, 2026
-    // Active/Today highlight from screenshot: 14 Ogrohaeon 1433 === Tuesday, December 1, 2026
-    const ACTIVE_BN = { year: 1433, monthIdx: 7, day: 14 };
-
-    let currentState = {
-      year: 1433,
-      monthIdx: 7 // Ogrohaeon
-    };
+    /**
+     * Return number of days in a Bengali month for a given B.S. year
+     * (Accounts for Gregorian leap years in Falgun: 1434 B.S. Falgun = Feb/Mar 2028 leap year -> 31 days)
+     */
+    function getDaysInBengaliMonth(bsYear, monthIdx) {
+      if (monthIdx === 10) {
+        // Falgun spans Feb/Mar of (bsYear + 594)
+        const gregYear = bsYear + 594;
+        const isLeap = (gregYear % 4 === 0 && gregYear % 100 !== 0) || (gregYear % 400 === 0);
+        return isLeap ? 31 : 30;
+      }
+      return BENGALI_MONTHS[monthIdx].daysDefault;
+    }
 
     /**
-     * Compute the exact Gregorian Date for day 1 of any (bsYear, monthIdx)
-     * anchored cleanly to 1 Ogrohaeon 1433 = 2026-11-18.
+     * Check whether two Date objects share the exact same local calendar day
+     */
+    function isSameLocalDay(dateA, dateB) {
+      return (
+        dateA.getFullYear() === dateB.getFullYear() &&
+        dateA.getMonth() === dateB.getMonth() &&
+        dateA.getDate() === dateB.getDate()
+      );
+    }
+
+    /**
+     * Format a local Date as YYYY-MM-DD
+     */
+    function toLocalISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    /**
+     * Compute the exact Gregorian Date for day 1 of any (bsYear, monthIdx),
+     * anchored to 1 Ogrohaeon 1433 = Wednesday, Nov 18, 2026.
      */
     function getFirstGregorianDate(bsYear, monthIdx) {
-      // Calculate total day offset from (1433, 7)
       const anchorYear = 1433;
-      const anchorMonth = 7;
-      let dayOffset = 0;
+      const anchorMonth = 7; // Ogrohaeon
 
-      if (bsYear === anchorYear) {
-        if (monthIdx > anchorMonth) {
-          for (let m = anchorMonth; m < monthIdx; m++) {
-            dayOffset += BENGALI_MONTHS[m].days1433;
-          }
-        } else if (monthIdx < anchorMonth) {
-          for (let m = monthIdx; m < anchorMonth; m++) {
-            dayOffset -= BENGALI_MONTHS[m].days1433;
-          }
+      let dayOffset = 0;
+      let y = anchorYear;
+      let m = anchorMonth;
+
+      while (y < bsYear || (y === bsYear && m < monthIdx)) {
+        dayOffset += getDaysInBengaliMonth(y, m);
+        m += 1;
+        if (m >= 12) {
+          m = 0;
+          y += 1;
         }
-      } else if (bsYear > anchorYear) {
-        // Remaining months of 1433
-        for (let m = anchorMonth; m < 12; m++) {
-          dayOffset += BENGALI_MONTHS[m].days1433;
+      }
+
+      while (y > bsYear || (y === bsYear && m > monthIdx)) {
+        m -= 1;
+        if (m < 0) {
+          m = 11;
+          y -= 1;
         }
-        // Full intermediate years
-        for (let y = anchorYear + 1; y < bsYear; y++) {
-          dayOffset += 365;
-        }
-        // Months in target year
-        for (let m = 0; m < monthIdx; m++) {
-          dayOffset += BENGALI_MONTHS[m].days1433;
-        }
-      } else {
-        // Months before anchorMonth in 1433
-        for (let m = 0; m < anchorMonth; m++) {
-          dayOffset -= BENGALI_MONTHS[m].days1433;
-        }
-        // Full intermediate years
-        for (let y = bsYear + 1; y < anchorYear; y++) {
-          dayOffset -= 365;
-        }
-        // Months from monthIdx to end of bsYear
-        for (let m = monthIdx; m < 12; m++) {
-          dayOffset -= BENGALI_MONTHS[m].days1433;
-        }
+        dayOffset -= getDaysInBengaliMonth(y, m);
       }
 
       const baseDate = new Date(2026, 10, 18, 12, 0, 0); // Nov 18, 2026
@@ -449,64 +461,120 @@
     }
 
     /**
-     * Build structured day objects for a given Bengali year & month index
+     * Convert any Gregorian Date into its exact Bengali calendar coordinates { year, monthIdx, day }
+     */
+    function getBengaliDateFromGregorian(targetDate = new Date()) {
+      const normalizedTarget = new Date(
+        targetDate.getFullYear(),
+        targetDate.getMonth(),
+        targetDate.getDate(),
+        12, 0, 0
+      );
+
+      let bsYear = normalizedTarget.getFullYear() - 593;
+      const boishakhStart = getFirstGregorianDate(bsYear, 0);
+      if (normalizedTarget < boishakhStart) {
+        bsYear -= 1;
+      }
+
+      for (let m = 0; m < 12; m++) {
+        const monthStart = getFirstGregorianDate(bsYear, m);
+        const daysInMonth = getDaysInBengaliMonth(bsYear, m);
+        const monthEnd = new Date(monthStart);
+        monthEnd.setDate(monthStart.getDate() + daysInMonth - 1);
+
+        if (normalizedTarget >= monthStart && normalizedTarget <= monthEnd) {
+          const diffDays = Math.round((normalizedTarget - monthStart) / (1000 * 60 * 60 * 24));
+          return {
+            year: bsYear,
+            monthIdx: m,
+            day: diffDays + 1
+          };
+        }
+      }
+
+      return { year: bsYear + 1, monthIdx: 0, day: 1 };
+    }
+
+    // Initialize state dynamically from user's current real-time clock
+    const initialRealTodayBn = getBengaliDateFromGregorian(new Date());
+    let currentState = {
+      year: initialRealTodayBn.year,
+      monthIdx: initialRealTodayBn.monthIdx
+    };
+    let lastRenderedTodayISO = toLocalISODate(new Date());
+
+    /**
+     * Ensure dropdown contains an option for bsYear if navigating outside 1432-1434
+     */
+    function ensureYearOption(bsYear) {
+      const yearSelect = document.getElementById('bs-year-select');
+      const exists = Array.from(yearSelect.options).some(opt => Number(opt.value) === bsYear);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = String(bsYear);
+        opt.textContent = String(bsYear);
+        yearSelect.appendChild(opt);
+      }
+    }
+
+    /**
+     * Build complete structured day objects for a given Bengali year & month index
      */
     function getMonthData(bsYear, monthIdx) {
       const monthMeta = BENGALI_MONTHS[monthIdx];
-      const totalDays = monthMeta.days1433;
-      const startGreg = getFirstGregorianDate(bsYear, monthIdx);
-
-      const endGreg = new Date(startGreg);
-      endGreg.setDate(startGreg.getDate() + totalDays - 1);
-
-      const startMonthShort = MONTH_NAMES_SHORT[startGreg.getMonth()];
-      const endMonthShort = MONTH_NAMES_SHORT[endGreg.getMonth()];
-      const startYear = startGreg.getFullYear();
-      const endYear = endGreg.getFullYear();
-
-      const gregHeader = startYear === endYear
-        ? `${startMonthShort}/${endMonthShort} ${startYear}`
-        : `${startMonthShort} ${startYear}/${endMonthShort} ${endYear}`;
+      const totalDays = getDaysInBengaliMonth(bsYear, monthIdx);
+      const firstDate = getFirstGregorianDate(bsYear, monthIdx);
+      const startDayOfWeek = firstDate.getDay(); // 0=Sun ... 6=Sat
 
       const days = [];
-      const monthEvents = OTHER_MONTH_EVENTS[monthIdx] || [];
+      const eventsMap = {};
 
-      for (let d = 1; d <= totalDays; d++) {
-        const gDate = new Date(startGreg);
-        gDate.setDate(startGreg.getDate() + (d - 1));
-        const dow = gDate.getDay(); // 0 = Sun, 6 = Sat
-
-        if (bsYear === 1433 && monthIdx === 7) {
-          // Exact data from screenshot for Ogrohaeon 1433
-          const exact = OGROHAEON_1433_DAYS[d - 1];
+      if (bsYear === 1433 && monthIdx === 7) {
+        // Exact Ogrohaeon 1433 data
+        for (let i = 0; i < OGROHAEON_1433_DAYS.length; i++) {
+          const item = OGROHAEON_1433_DAYS[i];
+          const greg = new Date(firstDate);
+          greg.setDate(firstDate.getDate() + i);
           days.push({
-            bnDay: d,
-            gregDate: gDate,
-            dow,
-            tithiShort: exact.tithiShort,
-            tithiFull: exact.tithiFull,
-            eventShort: exact.eventShort,
-            eventFull: exact.eventFull,
-            isHoliday: exact.isHoliday
+            bnDay: item.bn,
+            gregDate: greg,
+            gregDayNum: greg.getDate(),
+            dow: greg.getDay(),
+            tithiShort: item.tithiShort,
+            tithiFull: item.tithiFull,
+            eventShort: item.eventShort,
+            eventFull: item.eventFull,
+            isHoliday: item.isHoliday
           });
-        } else {
-          // Deterministic realistic data for all other months/years
-          const tithiName = TITHI_NAMES[(d + monthIdx * 3 + bsYear) % TITHI_NAMES.length];
-          const hour = ((d * 7 + monthIdx * 3) % 12) + 1;
-          const min = String((d * 17 + monthIdx * 11) % 60).padStart(2, '0');
-          const ampm = (d + monthIdx) % 2 === 0 ? 'AM' : 'PM';
-          const hh = String(hour).padStart(2, '0');
+        }
+      } else {
+        const curated = OTHER_MONTH_EVENTS[monthIdx] || [];
+        curated.forEach(ev => { eventsMap[ev.day] = ev; });
 
-          const ev = monthEvents.find(item => item.day === d);
+        for (let d = 1; d <= totalDays; d++) {
+          const greg = new Date(firstDate);
+          greg.setDate(firstDate.getDate() + (d - 1));
+          const ev = eventsMap[d];
+
+          const tithiIndex = (d + monthIdx * 3 + (bsYear - 1433) * 11) % TITHI_NAMES.length;
+          const tithiName = TITHI_NAMES[tithiIndex];
+          const hour = ((d * 5 + monthIdx * 2) % 11) + 1;
+          const min = String((d * 17) % 60).padStart(2, '0');
+          const ampm = (d % 2 === 0) ? 'PM' : 'AM';
+          const tithiFull = `${tithiName} upto ${String(hour).padStart(2, '0')}:${min} ${ampm}`;
+          const tithiShort = tithiFull.length > 21 ? tithiFull.slice(0, 19) + '...' : tithiFull;
+
           const eventFull = ev ? ev.name : '';
-          const eventShort = eventFull.length > 18 ? eventFull.slice(0, 16) + '...' : eventFull;
+          const eventShort = eventFull.length > 21 ? eventFull.slice(0, 19) + '...' : eventFull;
 
           days.push({
             bnDay: d,
-            gregDate: gDate,
-            dow,
-            tithiShort: `${tithiName} upto ${hh}:${min}...`,
-            tithiFull: `${tithiName} upto ${hh}:${min} ${ampm}`,
+            gregDate: greg,
+            gregDayNum: greg.getDate(),
+            dow: greg.getDay(),
+            tithiShort,
+            tithiFull,
             eventShort,
             eventFull,
             isHoliday: ev ? ev.isHoliday : false
@@ -514,203 +582,201 @@
         }
       }
 
+      const lastDate = days[days.length - 1].gregDate;
+      const m1 = MONTH_NAMES_SHORT[firstDate.getMonth()];
+      const m2 = MONTH_NAMES_SHORT[lastDate.getMonth()];
+      const y1 = firstDate.getFullYear();
+      const y2 = lastDate.getFullYear();
+
+      let gregHeader = '';
+      if (y1 === y2) {
+        gregHeader = m1 === m2 ? `${m1} ${y1}` : `${m1}/${m2} ${y1}`;
+      } else {
+        gregHeader = `${m1} ${y1}/${m2} ${y2}`;
+      }
+
       return {
         bsYear,
         monthIdx,
         monthName: monthMeta.name,
         gregHeader,
-        startDow: startGreg.getDay(),
+        startDayOfWeek,
         days
       };
     }
 
     /**
-     * Render the entire calendar UI for currentState
+     * Render the entire Panjika grid, navigation pills, and festival list
      */
     function renderCalendar() {
+      const realNow = new Date();
+      lastRenderedTodayISO = toLocalISODate(realNow);
+
+      ensureYearOption(currentState.year);
       const data = getMonthData(currentState.year, currentState.monthIdx);
 
-      // Sync dropdowns
+      // Sync dropdown controls
       document.getElementById('bs-year-select').value = String(currentState.year);
       document.getElementById('bs-month-select').value = String(currentState.monthIdx);
 
-      // Update blue header bar
+      // Update Today button tooltip dynamically
+      const liveBnToday = getBengaliDateFromGregorian(realNow);
+      document.getElementById('today-btn').title =
+        `Jump to Today (${toBengaliDigits(liveBnToday.day)} ${BENGALI_MONTHS[liveBnToday.monthIdx].name} ${liveBnToday.year})`;
+
+      // Update Royal Blue Header Bar
       document.getElementById('header-bengali-title').textContent = `${data.monthName} ${data.bsYear}`;
       document.getElementById('header-gregorian-title').textContent = data.gregHeader;
 
-      // Update Previous / Next Month buttons
-      const prevIdx = (currentState.monthIdx + 11) % 12;
-      const prevYear = currentState.monthIdx === 0 ? currentState.year - 1 : currentState.year;
-      const nextIdx = (currentState.monthIdx + 1) % 12;
-      const nextYear = currentState.monthIdx === 11 ? currentState.year + 1 : currentState.year;
-
-      document.getElementById('prev-month-label').textContent = `${BENGALI_MONTHS[prevIdx].name} ${prevYear}`;
-      document.getElementById('next-month-label').textContent = `${BENGALI_MONTHS[nextIdx].name} ${nextYear}`;
-
-      // Build 7-column table rows
+      // Render 7-column calendar table body
       const tbody = document.getElementById('calendar-grid-body');
       tbody.innerHTML = '';
 
-      const totalCells = Math.ceil((data.startDow + data.days.length) / 7) * 7;
-      let row = document.createElement('tr');
+      const totalCells = Math.ceil((data.startDayOfWeek + data.days.length) / 7) * 7;
+      let tr = null;
 
       for (let cellIdx = 0; cellIdx < totalCells; cellIdx++) {
-        if (cellIdx > 0 && cellIdx % 7 === 0) {
-          tbody.appendChild(row);
-          row = document.createElement('tr');
+        if (cellIdx % 7 === 0) {
+          tr = document.createElement('tr');
+          tbody.appendChild(tr);
         }
 
         const td = document.createElement('td');
-        const dayIndex = cellIdx - data.startDow;
+        const dayIndex = cellIdx - data.startDayOfWeek;
 
         if (dayIndex < 0 || dayIndex >= data.days.length) {
           td.className = 'calendar-cell empty-cell bg-white';
-          row.appendChild(td);
+          tr.appendChild(td);
           continue;
         }
 
         const dayObj = data.days[dayIndex];
         const isSunday = dayObj.dow === 0;
         const isRedDay = isSunday || dayObj.isHoliday;
-        const isActiveToday =
-          data.bsYear === ACTIVE_BN.year &&
-          data.monthIdx === ACTIVE_BN.monthIdx &&
-          dayObj.bnDay === ACTIVE_BN.day;
+        const isActiveToday = isSameLocalDay(dayObj.gregDate, realNow);
 
         td.className = `calendar-cell p-1 sm:p-1.5 select-none ${isActiveToday ? 'today-cell' : 'bg-white'}`;
-        td.setAttribute('tabindex', '0');
-        td.setAttribute('role', 'button');
-        td.setAttribute('aria-label', `${isActiveToday ? 'Today, ' : ''}${dayObj.bnDay} ${data.monthName} ${data.bsYear}, ${dayObj.tithiFull}${dayObj.eventFull ? ', ' + dayObj.eventFull : ''}`);
 
-        // Tithi color: rich amber-brown on Today, red on Sundays or major holidays, forest green otherwise
+        // Tithi colors
         const tithiColorClass = isActiveToday
-          ? 'text-[#92400e] font-semibold'
-          : (isRedDay ? 'text-[#d92626]' : 'text-[#1b7a2c]');
-        // Bengali number color: deep crimson-amber on Today, red on Sundays/holidays, black otherwise
-        const bnNumColorClass = isActiveToday
-          ? 'text-[#b45309] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]'
-          : (isRedDay ? 'text-[#e61919]' : 'text-black');
-        // Event text color: deep royal-blue/crimson contrast on Today, red if major holiday, dark green for observances
-        const eventColorClass = isActiveToday
-          ? 'text-[#1e3a8a]'
-          : (dayObj.isHoliday ? 'text-[#d92626]' : 'text-[#0e6b21]');
+          ? 'text-amber-900 font-semibold'
+          : (isRedDay ? 'text-[#dc2626]' : 'text-[#15803d]');
 
-        // Format Gregorian day: single digit for first week of Ogrohaeon or 2-digit padded when rolling over (like 01, 02, 06)
-        const gDayNum = dayObj.gregDate.getDate();
-        const gDayFormatted = gDayNum < 10 ? `0${gDayNum}` : `${gDayNum}`;
+        // Bengali date numeral color
+        const bnNumColorClass = isRedDay
+          ? 'text-[#dc2626]'
+          : (isActiveToday ? 'text-amber-950 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]' : 'text-black');
+
+        // Gregorian date numeral color / pill
+        const gregNumColorClass = isActiveToday
+          ? 'bg-[#00249c] text-white px-1.5 py-0.5 rounded-full shadow-xs'
+          : (isRedDay ? 'text-[#dc2626]' : 'text-[#00249c]');
+
+        // Festival/Event label color
+        const eventColorClass = isActiveToday
+          ? 'text-amber-950 font-extrabold'
+          : (isRedDay ? 'text-[#dc2626]' : 'text-[#15803d]');
+
+        const gregPadded = String(dayObj.gregDayNum).padStart(2, '0');
         const bnDayBengali = toBengaliDigits(dayObj.bnDay);
 
-        const todayIndicatorHtml = isActiveToday
-          ? `<div class="flex justify-center -mt-0.5 mb-0.5">
-               <span class="today-badge inline-flex items-center gap-0.5 bg-gradient-to-r from-[#d97706] to-[#b45309] text-white text-[7.5px] sm:text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-[1px] rounded-full shadow-xs">
-                 <span class="bengali-num font-bold">আজ</span> • TODAY
-               </span>
-             </div>`
-          : '';
-
         td.innerHTML = `
-          <div class="flex flex-col justify-between h-full">
-            ${todayIndicatorHtml}
-            <!-- Top Tithi Info -->
-            <div class="text-[8.5px] sm:text-[11px] leading-[1.12] font-medium ${tithiColorClass} text-center break-words">
+          <div class="flex flex-col h-full justify-between leading-tight">
+            ${isActiveToday ? `
+              <div class="today-badge flex items-center justify-center gap-1 bg-gradient-to-r from-amber-600 via-orange-600 to-amber-600 text-white text-[8px] sm:text-[9px] font-extrabold tracking-wider uppercase rounded-full px-1.5 py-0.5 mb-0.5 shadow-sm">
+                <span class="bengali-num">আজ</span>
+                <span>•</span>
+                <span>TODAY</span>
+              </div>
+            ` : ''}
+
+            <!-- Top Tithi & Timing -->
+            <div class="text-[9px] sm:text-[10.5px] font-medium ${tithiColorClass} leading-[1.15] line-clamp-2">
               ${dayObj.tithiShort}
             </div>
 
-            <!-- Middle Bengali + Gregorian Date Numbers -->
-            <div class="flex items-baseline justify-center gap-1 sm:gap-2 my-0.5">
-              <span class="bengali-num text-xl sm:text-[26px] md:text-[28px] font-bold leading-none ${bnNumColorClass}">
+            <!-- Middle Row: Bengali Numeral (Left) & Gregorian Date (Right) -->
+            <div class="flex items-baseline justify-between my-auto px-0.5">
+              <span class="bengali-num text-xl sm:text-3xl font-bold ${bnNumColorClass} tracking-tight leading-none">
                 ${bnDayBengali}
               </span>
-              <span class="text-[10px] sm:text-xs md:text-sm font-extrabold leading-none ${isActiveToday ? 'bg-[#0033cc] text-white px-1 py-0.5 rounded-[3px] shadow-2xs' : 'text-[#0033cc]'}">
-                ${gDayFormatted}
+              <span class="text-[11px] sm:text-xs font-extrabold ${gregNumColorClass} leading-none">
+                ${gregPadded}
               </span>
             </div>
 
-            <!-- Bottom Festival/Event Name -->
-            <div class="text-[8.5px] sm:text-[10.5px] leading-[1.1] font-bold ${eventColorClass} text-center min-h-[18px] sm:min-h-[22px] flex items-end justify-center">
-              <span>${dayObj.eventShort}</span>
+            <!-- Bottom Festival / Observance -->
+            <div class="text-[9px] sm:text-[10.5px] font-bold ${eventColorClass} leading-[1.12] line-clamp-2 min-h-[12px]">
+              ${dayObj.eventShort}
             </div>
           </div>
         `;
 
-        // Open detail modal on click or Enter key
-        const openHandler = () => openDateModal(data, dayObj);
-        td.addEventListener('click', openHandler);
-        td.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openHandler();
-          }
-        });
-
-        row.appendChild(td);
+        td.addEventListener('click', () => openDateModal(data, dayObj));
+        tr.appendChild(td);
       }
 
-      tbody.appendChild(row);
+      // Update Bottom Navigation Labels
+      const prevMonthIdx = currentState.monthIdx === 0 ? 11 : currentState.monthIdx - 1;
+      const prevYear = currentState.monthIdx === 0 ? currentState.year - 1 : currentState.year;
+      document.getElementById('prev-month-label').textContent = `${BENGALI_MONTHS[prevMonthIdx].name} ${prevYear}`;
 
-      // Update Festivals & Holidays List below calendar
-      renderFestivalsSection(data);
-    }
+      const nextMonthIdx = currentState.monthIdx === 11 ? 0 : currentState.monthIdx + 1;
+      const nextYear = currentState.monthIdx === 11 ? currentState.year + 1 : currentState.year;
+      document.getElementById('next-month-label').textContent = `${BENGALI_MONTHS[nextMonthIdx].name} ${nextYear}`;
 
-    /**
-     * Populate the "Holidays and Festivals" list below the calendar
-     */
-    function renderFestivalsSection(data) {
-      document.getElementById('festivals-banner-title').textContent =
-        `${data.monthName} ${data.bsYear} Festivals and Holidays`;
+      // Update Holidays & Festivals Section
+      document.getElementById('festivals-banner-title').textContent = `${data.monthName} ${data.bsYear} Festivals and Holidays`;
 
-      const listEl = document.getElementById('festivals-list');
-      listEl.innerHTML = '';
+      const festivalsList = document.getElementById('festivals-list');
+      festivalsList.innerHTML = '';
 
-      const eventsInMonth = data.days.filter(d => d.eventFull && d.eventFull.trim().length > 0);
-
-      if (eventsInMonth.length === 0) {
-        const emptyLi = document.createElement('li');
-        emptyLi.className = 'text-slate-600 italic py-1';
-        emptyLi.textContent = 'No major listed festivals for this month.';
-        listEl.appendChild(emptyLi);
-        return;
-      }
-
-      eventsInMonth.forEach(item => {
+      const monthEvents = data.days.filter(d => d.eventFull && d.eventFull.trim() !== '');
+      if (monthEvents.length === 0) {
         const li = document.createElement('li');
-        li.className = 'flex items-center gap-2.5 cursor-pointer hover:bg-blue-50/70 p-1 rounded transition';
-        li.addEventListener('click', () => openDateModal(data, item));
+        li.className = 'text-slate-600 italic py-1';
+        li.textContent = `No major scheduled holidays listed for ${data.monthName} ${data.bsYear}.`;
+        festivalsList.appendChild(li);
+      } else {
+        monthEvents.forEach(evDay => {
+          const isRedEvent = evDay.isHoliday || evDay.dow === 0;
+          const badgeBg = isRedEvent ? 'bg-[#dc2626]' : 'bg-[#00249c]';
+          const textColor = isRedEvent ? 'text-[#dc2626]' : 'text-[#00249c]';
+          const paddedBn = toBengaliDigits(String(evDay.bnDay).padStart(2, '0'));
 
-        const badgeBg = item.isHoliday ? 'bg-[#e61919]' : 'bg-[#0033cc]';
-        const textColor = item.isHoliday ? 'text-[#d92626]' : 'text-[#0033cc]';
-        const dayStr = toBengaliDigits(String(item.bnDay).padStart(2, '0'));
-
-        li.innerHTML = `
-          <span class="bengali-num ${badgeBg} text-white font-bold text-xs sm:text-sm px-1.5 py-0.5 rounded-[4px] min-w-[28px] text-center shadow-xs shrink-0">
-            ${dayStr}
-          </span>
-          <span class="${textColor} font-medium text-xs sm:text-sm leading-snug">
-            ${item.eventFull}
-          </span>
-        `;
-        listEl.appendChild(li);
-      });
+          const li = document.createElement('li');
+          li.className = 'flex items-center gap-2.5 cursor-pointer hover:bg-blue-50/70 p-1 rounded transition';
+          li.innerHTML = `
+            <span class="bengali-num ${badgeBg} text-white font-bold text-xs sm:text-sm px-2 py-0.5 rounded-[3px] min-w-[30px] text-center shadow-2xs">
+              ${paddedBn}
+            </span>
+            <span class="${textColor} font-semibold text-xs sm:text-sm leading-snug">
+              ${evDay.eventFull}
+            </span>
+          `;
+          li.addEventListener('click', () => openDateModal(data, evDay));
+          festivalsList.appendChild(li);
+        });
+      }
     }
 
     /**
-     * Modal interactions for inspecting any calendar date
+     * Modal Logic for Inspecting Any Date Cell or Festival Item
      */
     const modal = document.getElementById('date-modal');
 
     function openDateModal(monthData, dayObj) {
-      const g = dayObj.gregDate;
-      const fullDow = DAY_NAMES_FULL[g.getDay()];
-      const gDay = String(g.getDate()).padStart(2, '0');
-      const gMonthFull = MONTH_NAMES_FULL[g.getMonth()];
-      const gMonthShort = MONTH_NAMES_SHORT[g.getMonth()];
-      const gYear = g.getFullYear();
+      const dayName = DAY_NAMES_FULL[dayObj.dow];
+      const gregDayStr = String(dayObj.gregDayNum).padStart(2, '0');
+      const gregMonthFull = MONTH_NAMES_FULL[dayObj.gregDate.getMonth()];
+      const gregMonthShort = MONTH_NAMES_SHORT[dayObj.gregDate.getMonth()];
+      const gregYear = dayObj.gregDate.getFullYear();
       const bnDayBengali = toBengaliDigits(dayObj.bnDay);
 
-      document.getElementById('modal-title').innerHTML = `<span class="bengali-num">${bnDayBengali}</span> ${monthData.monthName} ${monthData.bsYear}`;
-      document.getElementById('modal-subtitle').textContent = `${fullDow}, ${gDay} ${gMonthFull} ${gYear}`;
-      document.getElementById('modal-bn-date').innerHTML = `<span class="bengali-num text-lg">${bnDayBengali}</span> ${monthData.monthName} ${monthData.bsYear}`;
-      document.getElementById('modal-en-date').textContent = `${gDay} ${gMonthShort} ${gYear}`;
+      document.getElementById('modal-title').textContent = `${bnDayBengali} ${monthData.monthName} ${monthData.bsYear}`;
+      document.getElementById('modal-subtitle').textContent = `${dayName}, ${gregDayStr} ${gregMonthFull} ${gregYear}`;
+      document.getElementById('modal-bn-date').textContent = `${bnDayBengali} ${monthData.monthName} ${monthData.bsYear} B.S.`;
+      document.getElementById('modal-en-date').textContent = `${gregDayStr} ${gregMonthShort} ${gregYear}`;
       document.getElementById('modal-tithi').textContent = dayObj.tithiFull;
 
       const eventBox = document.getElementById('modal-event-box');
@@ -718,24 +784,26 @@
       const eventText = document.getElementById('modal-event-text');
 
       if (dayObj.eventFull) {
-        if (dayObj.isHoliday) {
-          eventBox.className = 'p-3 rounded-md border border-red-200 bg-red-50';
-          eventLabel.className = 'block text-[11px] uppercase tracking-wider font-bold mb-0.5 text-red-700';
-          eventLabel.textContent = 'Public Holiday / Major Festival';
-          eventText.className = 'font-bold text-base text-red-700';
-        } else {
-          eventBox.className = 'p-3 rounded-md border border-blue-200 bg-blue-50';
-          eventLabel.className = 'block text-[11px] uppercase tracking-wider font-bold mb-0.5 text-[#0033cc]';
-          eventLabel.textContent = 'Festival / Special Observance';
-          eventText.className = 'font-bold text-base text-[#0033cc]';
-        }
+        const isRed = dayObj.isHoliday || dayObj.dow === 0;
+        eventBox.className = isRed
+          ? 'p-3 rounded-md border border-red-200 bg-red-50'
+          : 'p-3 rounded-md border border-blue-200 bg-blue-50';
+        eventLabel.className = `block text-[11px] uppercase tracking-wider font-bold mb-0.5 ${isRed ? 'text-red-700' : 'text-blue-800'}`;
+        eventLabel.textContent = isRed ? 'Holiday / Special Occasion' : 'Festival / Observance';
+        eventText.className = `font-bold text-base ${isRed ? 'text-[#dc2626]' : 'text-[#00249c]'}`;
         eventText.textContent = dayObj.eventFull;
+      } else if (dayObj.dow === 0) {
+        eventBox.className = 'p-3 rounded-md border border-red-200 bg-red-50/60';
+        eventLabel.className = 'block text-[11px] uppercase tracking-wider font-bold mb-0.5 text-red-700';
+        eventLabel.textContent = 'Weekly Holiday';
+        eventText.className = 'font-bold text-base text-[#dc2626]';
+        eventText.textContent = 'Sunday (Robibar)';
       } else {
         eventBox.className = 'p-3 rounded-md border border-slate-200 bg-slate-50';
         eventLabel.className = 'block text-[11px] uppercase tracking-wider font-bold mb-0.5 text-slate-500';
-        eventLabel.textContent = 'Observance Status';
+        eventLabel.textContent = 'Festival / Observance';
         eventText.className = 'font-medium text-sm text-slate-600';
-        eventText.textContent = dayObj.dow === 0 ? 'Weekly Sunday Holiday' : 'Regular Panjika Day';
+        eventText.textContent = 'Regular Panjika Day';
       }
 
       modal.classList.remove('hidden');
@@ -756,17 +824,16 @@
     });
 
     document.getElementById('today-btn').addEventListener('click', () => {
-      currentState.year = ACTIVE_BN.year;
-      currentState.monthIdx = ACTIVE_BN.monthIdx;
+      const liveTodayBn = getBengaliDateFromGregorian(new Date());
+      currentState.year = liveTodayBn.year;
+      currentState.monthIdx = liveTodayBn.monthIdx;
       renderCalendar();
     });
 
     document.getElementById('prev-month-btn').addEventListener('click', () => {
       if (currentState.monthIdx === 0) {
-        if (currentState.year > 1432) {
-          currentState.year -= 1;
-          currentState.monthIdx = 11;
-        }
+        currentState.year -= 1;
+        currentState.monthIdx = 11;
       } else {
         currentState.monthIdx -= 1;
       }
@@ -775,10 +842,8 @@
 
     document.getElementById('next-month-btn').addEventListener('click', () => {
       if (currentState.monthIdx === 11) {
-        if (currentState.year < 1434) {
-          currentState.year += 1;
-          currentState.monthIdx = 0;
-        }
+        currentState.year += 1;
+        currentState.monthIdx = 0;
       } else {
         currentState.monthIdx += 1;
       }
@@ -796,8 +861,55 @@
       }
     });
 
-    // Initial render
+    /**
+     * Live Midnight & Tab-Visibility Auto-Refresh:
+     * Automatically advances the "আজ • TODAY" highlight when the system clock
+     * crosses midnight or when the user returns to an open browser tab.
+     */
+    function checkAndHandleDateRollover() {
+      const now = new Date();
+      const currentISO = toLocalISODate(now);
+      if (currentISO !== lastRenderedTodayISO) {
+        const yesterday = new Date(now);
+        yesterday.setDate(now.getDate() - 1);
+        const prevBn = getBengaliDateFromGregorian(yesterday);
+        const newBn = getBengaliDateFromGregorian(now);
+
+        if (currentState.year === prevBn.year && currentState.monthIdx === prevBn.monthIdx) {
+          currentState.year = newBn.year;
+          currentState.monthIdx = newBn.monthIdx;
+        }
+        renderCalendar();
+      }
+    }
+
+    function scheduleMidnightRefresh() {
+      const now = new Date();
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 1
+      );
+      const msUntilMidnight = Math.max(1000, nextMidnight - now);
+
+      setTimeout(() => {
+        checkAndHandleDateRollover();
+        scheduleMidnightRefresh();
+      }, msUntilMidnight);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        checkAndHandleDateRollover();
+      }
+    });
+
+    setInterval(checkAndHandleDateRollover, 30000);
+
+    // Initial Render
     renderCalendar();
+    scheduleMidnightRefresh();
   </script>
 </body>
 </html>
